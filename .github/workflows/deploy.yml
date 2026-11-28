@@ -23,13 +23,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Organize project files
+        run: |
+          mkdir -p src/components src/data src/utils public/images
+          mv -f App.tsx main.tsx index.css src/ 2>/dev/null || true
+          mv -f Header.tsx HeroSection.tsx ResilientImage.tsx SheetContents.tsx SideSheet.tsx src/components/ 2>/dev/null || true
+          mv -f cafeData.ts src/data/ 2>/dev/null || true
+          mv -f menuLogic.ts menuLogic.test.ts src/utils/ 2>/dev/null || true
+          mv -f brisket-ribs.jpg burger-ramen.jpg cocktails-berry.jpg hero-pavilion.png live-music.jpg logo.png public/images/ 2>/dev/null || true
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Install dependencies
         run: npm install --legacy-peer-deps
-      - name: Build for GitHub Pages
+      - name: Build
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
