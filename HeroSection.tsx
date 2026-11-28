@@ -14,7 +14,7 @@ export function HeroSection() {
       aria-label="Кафе Лён в Фатьяновском парке"
       className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[700px] lg:max-h-[1080px] flex flex-col justify-between overflow-hidden bg-[#141210]"
     >
-      {/* Full-bleed real twilight photograph of Cafe Lyen pavilion */}
+      {/* Full-bleed twilight photograph of Cafe Lyen pavilion */}
       <div className="absolute inset-0">
         <ResilientImage
           src={CAFE_ASSETS.heroPavilion}
@@ -23,7 +23,6 @@ export function HeroSection() {
           fetchPriority="high"
           className="w-full h-full object-cover object-[center_42%]"
         />
-        {/* Sculpted directional scrims: vivid glowing pavilion & blue-hour sky on right, effortless contrast on left & bottom */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-[#141210]/70 via-transparent via-35% to-[#141210]/95"
@@ -34,11 +33,11 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Top 3-zone header integrated seamlessly into the first screen */}
+      {/* Top header */}
       <Header />
 
-      {/* Center-left editorial thesis */}
-      <main className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-end pb-7 sm:pb-10 pt-14">
+      {/* Main editorial content */}
+      <main className="relative z-10 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col justify-end pb-7 sm:pb-10 pt-14">
         <div className="max-w-2xl">
           <p className="text-sm text-[#f3ede4]/85 flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4">
             <span>Фатьяновский парк, Вязники</span>
@@ -63,7 +62,7 @@ export function HeroSection() {
             местных ягод.
           </p>
 
-          {/* Single primary CTA */}
+          {/* Primary CTA */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
@@ -74,7 +73,7 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Quiet category row (no drawers opened for now per user request) */}
+          {/* Category row */}
           <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#aba194]">
             {MENU_CATEGORIES.map((category, index) => (
               <span key={category.id} className="inline-flex items-center gap-4">
@@ -94,7 +93,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom quiet architectural facts rail inside the single viewport */}
+        {/* Bottom facts rail */}
         <footer className="mt-9 sm:mt-12 pt-5 border-t border-[#f3ede4]/15 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 text-sm">
           <div>
             <p className="text-[#aba194] text-xs">Локация</p>
